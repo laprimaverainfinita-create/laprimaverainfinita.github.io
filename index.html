@@ -1,0 +1,1779 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Descubre tu emoción 🌷</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 40px 20px;
+
+            background:
+                radial-gradient(circle at top left, #fff0f5, transparent 35%),
+                radial-gradient(circle at bottom right, #f2eaff, transparent 35%),
+                #fff9fb;
+
+            color: #3d3035;
+        }
+
+
+        /* =========================
+           CONTENEDOR
+        ========================= */
+
+        .contenedor {
+            width: 100%;
+            max-width: 850px;
+            margin: auto;
+        }
+
+
+        /* =========================
+           ENCABEZADO
+        ========================= */
+
+        .encabezado {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .flor-principal {
+            font-size: 55px;
+            margin-bottom: 10px;
+
+            animation: flotar 3s ease-in-out infinite;
+        }
+
+        .encabezado h1 {
+            font-size: 38px;
+            color: #8d4a67;
+            margin-bottom: 12px;
+        }
+
+        .encabezado p {
+            max-width: 650px;
+            margin: auto;
+
+            font-size: 17px;
+            line-height: 1.7;
+
+            color: #6d5b62;
+        }
+
+
+        /* =========================
+           FORMULARIO
+        ========================= */
+
+        .formulario {
+            background: rgba(255,255,255,0.94);
+
+            padding: 35px;
+
+            border-radius: 28px;
+
+            border: 2px solid #e9c7d5;
+
+            box-shadow:
+                0 15px 40px rgba(130,70,100,0.12);
+        }
+
+
+        /* =========================
+           PREGUNTAS
+        ========================= */
+
+        .pregunta {
+            margin-bottom: 35px;
+            padding-bottom: 28px;
+
+            border-bottom: 1px solid #eadde2;
+        }
+
+        .pregunta:last-child {
+            border-bottom: none;
+        }
+
+        .numero {
+            display: inline-flex;
+
+            width: 34px;
+            height: 34px;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: #b76586;
+
+            color: white;
+
+            font-weight: bold;
+
+            margin-right: 8px;
+        }
+
+        .pregunta h2 {
+            display: inline;
+
+            font-size: 19px;
+
+            color: #49353d;
+        }
+
+
+        /* =========================
+           OPCIONES
+        ========================= */
+
+        .opciones {
+            display: flex;
+            flex-direction: column;
+
+            gap: 10px;
+
+            margin-top: 18px;
+        }
+
+        .opcion {
+            width: 100%;
+
+            padding: 15px 18px;
+
+            border: 2px solid #eadde2;
+
+            border-radius: 15px;
+
+            background: white;
+
+            cursor: pointer;
+
+            transition: 0.25s;
+
+            color: #49353d;
+        }
+
+        .opcion:hover {
+            border-color: #d18aa5;
+
+            background: #fff7fa;
+
+            transform: translateX(4px);
+        }
+
+        .opcion.seleccionada {
+            border-color: #b76586;
+
+            background: #fbeaf1;
+
+            color: #873f5f;
+
+            font-weight: 600;
+
+            transform: translateX(4px);
+
+            box-shadow:
+                0 5px 15px rgba(183,101,134,0.18);
+        }
+
+
+        /* =========================
+           BOTÓN PRINCIPAL
+        ========================= */
+
+        .boton-container {
+            text-align: center;
+
+            margin-top: 10px;
+        }
+
+        .boton-principal {
+            border: none;
+
+            padding: 15px 35px;
+
+            border-radius: 30px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #b76586,
+                    #8d4a67
+                );
+
+            color: white;
+
+            font-size: 17px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+
+            box-shadow:
+                0 7px 18px rgba(141,74,103,0.25);
+        }
+
+        .boton-principal:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 12px 25px rgba(141,74,103,0.3);
+        }
+
+
+        /* =========================
+           RESULTADO
+        ========================= */
+
+        #resultado {
+            display: none;
+
+            margin-top: 35px;
+
+            padding: 35px;
+
+            border-radius: 28px;
+
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #fff8fb,
+                    white
+                );
+
+            border: 2px solid #e4b8c9;
+
+            box-shadow:
+                0 15px 40px rgba(130,70,100,0.12);
+
+            animation: aparecer 0.6s ease;
+        }
+
+        .flor-resultado {
+            font-size: 65px;
+
+            margin-bottom: 10px;
+        }
+
+        #tituloResultado {
+            color: #8d4a67;
+
+            font-size: 30px;
+
+            margin-bottom: 15px;
+        }
+
+        #descripcionResultado {
+            max-width: 620px;
+
+            margin: auto;
+
+            color: #66545b;
+
+            line-height: 1.7;
+
+            font-size: 16px;
+        }
+
+
+        /* =========================
+           FLORES
+        ========================= */
+
+        .flores {
+            margin-top: 25px;
+
+            padding-top: 22px;
+
+            border-top: 1px solid #eadde2;
+        }
+
+        .flores h3 {
+            color: #8d4a67;
+
+            margin-bottom: 15px;
+        }
+
+        .lista-flores {
+            display: flex;
+
+            justify-content: center;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+        }
+
+        .flor-tag {
+            padding: 10px 16px;
+
+            background: #fbeaf1;
+
+            color: #873f5f;
+
+            border-radius: 20px;
+
+            font-weight: 600;
+        }
+
+
+        /* =========================
+           BOTÓN REPETIR
+        ========================= */
+
+        .boton-repetir {
+            margin-top: 25px;
+
+            padding: 12px 25px;
+
+            border-radius: 25px;
+
+            border: 2px solid #b76586;
+
+            background: transparent;
+
+            color: #8d4a67;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.25s;
+        }
+
+        .boton-repetir:hover {
+            background: #fbeaf1;
+        }
+
+
+        /* =========================
+           MODAL
+        ========================= */
+
+        .modal-fondo {
+            position: fixed;
+
+            inset: 0;
+
+            display: none;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 20px;
+
+            background:
+                rgba(40,25,35,0.38);
+
+            backdrop-filter: blur(8px);
+
+            -webkit-backdrop-filter: blur(8px);
+
+            z-index: 9999;
+        }
+
+        .modal-fondo.activo {
+            display: flex;
+        }
+
+        .modal {
+            width: 100%;
+
+            max-width: 430px;
+
+            padding: 35px 30px;
+
+            border-radius: 25px;
+
+            background: white;
+
+            text-align: center;
+
+            border: 2px solid #e8c3d2;
+
+            box-shadow:
+                0 20px 60px rgba(60,30,45,0.25);
+
+            animation: aparecerModal 0.3s ease;
+        }
+
+        .modal-icono {
+            font-size: 50px;
+
+            margin-bottom: 10px;
+        }
+
+        .modal h2 {
+            color: #8d4a67;
+
+            margin-bottom: 12px;
+        }
+
+        .modal p {
+            color: #6d5b62;
+
+            line-height: 1.6;
+
+            margin-bottom: 25px;
+        }
+
+        .modal button {
+            border: none;
+
+            padding: 12px 30px;
+
+            border-radius: 25px;
+
+            background: #b76586;
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+
+        /* =========================
+           ANIMACIONES
+        ========================= */
+
+        @keyframes aparecer {
+
+            from {
+                opacity: 0;
+
+                transform:
+                    translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+            }
+
+        }
+
+        @keyframes aparecerModal {
+
+            from {
+                opacity: 0;
+
+                transform:
+                    scale(0.9)
+                    translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+
+                transform:
+                    scale(1)
+                    translateY(0);
+            }
+
+        }
+
+        @keyframes flotar {
+
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+
+        }
+
+
+        /* =========================
+           CELULAR
+        ========================= */
+
+        @media(max-width:600px) {
+
+            body {
+                padding: 20px 12px;
+            }
+
+            .formulario {
+                padding: 22px;
+            }
+
+            .encabezado h1 {
+                font-size: 29px;
+            }
+
+            .pregunta h2 {
+                font-size: 16px;
+            }
+
+            #resultado {
+                padding: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="contenedor">
+
+
+    <!-- =========================
+         ENCABEZADO
+    ========================= -->
+
+    <div class="encabezado">
+
+        <div class="flor-principal">
+            🌷
+        </div>
+
+        <h1>
+            Descubre lo que quieres expresar
+        </h1>
+
+        <p>
+
+            A veces sabemos que queremos regalar una flor,
+            pero no sabemos exactamente qué sentimiento queremos transmitir.
+
+            Responde estas preguntas y descubre
+            qué emoción representa mejor aquello que quieres expresar.
+
+        </p>
+
+    </div>
+
+
+    <!-- =========================
+         FORMULARIO
+    ========================= -->
+
+    <div class="formulario"
+         id="formulario">
+
+
+        <!-- PREGUNTA 1 -->
+
+        <div class="pregunta">
+
+            <span class="numero">1</span>
+
+            <h2>
+                ¿Qué quieres transmitir principalmente?
+            </h2>
+
+            <div class="opciones">
+
+                <div class="opcion"
+                     data-pregunta="1"
+                     data-valor="amor">
+
+                    ❤️ Amor y cariño
+
+                </div>
+
+                <div class="opcion"
+                     data-pregunta="1"
+                     data-valor="amistad">
+
+                    💛 Amistad y aprecio
+
+                </div>
+
+                <div class="opcion"
+                     data-pregunta="1"
+                     data-valor="gratitud">
+
+                    🌷 Gratitud
+
+                </div>
+
+                <div class="opcion"
+                     data-pregunta="1"
+                     data-valor="admiracion">
+
+                    ✨ Admiración
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PREGUNTA 2 -->
+
+        <div class="pregunta">
+
+            <span class="numero">2</span>
+
+            <h2>
+                ¿Para quién sería el regalo?
+            </h2>
+
+            <div class="opciones">
+
+                <div class="opcion"
+                     data-pregunta="2"
+                     data-valor="pareja">
+
+                    💕 Mi pareja
+
+                </div>
+
+                <div class="opcion"
+                     data-pregunta="2"
+                     data-valor="amigo">
+
+                    🤝 Un amigo o amiga
+
+                </div>
+
+                <div class="opcion"
+                     data-pregunta="2"
+                     data-valor="familia">
+
+                    🏡 Un familiar
+
+                </div>
+
+                <div class="opcion"
+                     data-pregunta="2"
+                     data-valor="especial">
+
+                    🌸 Alguien especial
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PREGUNTA 3 -->
+
+        <div class="pregunta">
+
+            <span class="numero">3</span>
+
+            <h2>
+                ¿Cómo te gustaría que se sintiera esa persona?
+            </h2>
+
+            <div class="opciones">
+
+                <div class="opcion"
+                     data-pregunta="3"
+                     data-valor="amor">
+
+                    💗 Querida y amada
+
+                </div>
+
+                <div class="opcion"
+                     data-pregunta="3"
+                     data-valor="alegria">
+
+                    😊 Feliz y alegre
+
+                </div>
+
+                <div class="opcion"
+                     data-pregunta="3"
+                     data-valor="admiracion">
+
+                    🌟 Valorada y apreciada
+
+                </div>
+
+                <div class="opcion"
+                     data-pregunta="3"
+                     data-valor="carino">
+
+                    🤍 Acompañada y querida
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PREGUNTA 4 -->
+
+        <div class="pregunta">
+
+            <span class="numero">4</span>
+
+            <h2>
+                ¿Qué momento representa mejor tu regalo?
+            </h2>
+
+            <div class="opciones">
+
+                <div class="opcion"
+                     data-pregunta="4"
+                     data-valor="amor">
+
+                    💞 Un momento romántico
+
+                </div>
+
+                <div class="opcion"
+                     data-pregunta="4"
+                     data-valor="alegria">
+
+                    🎉 Una celebración
+
+                </div>
+
+                <div class="opcion"
+                     data-pregunta="4"
+                     data-valor="gratitud">
+
+                    🙏 Dar las gracias
+
+                </div>
+
+                <div class="opcion"
+                     data-pregunta="4"
+                     data-valor="sorpresa">
+
+                    🎁 Una sorpresa
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PREGUNTA 5 -->
+
+        <div class="pregunta">
+
+            <span class="numero">5</span>
+
+            <h2>
+                ¿Qué palabra se acerca más a lo que sientes?
+            </h2>
+
+            <div class="opciones">
+
+                <div class="opcion"
+                     data-pregunta="5"
+                     data-valor="amor">
+
+                    ❤️ Amor
+
+                </div>
+
+                <div class="opcion"
+                     data-pregunta="5"
+                     data-valor="alegria">
+
+                    ☀️ Alegría
+
+                </div>
+
+                <div class="opcion"
+                     data-pregunta="5"
+                     data-valor="gratitud">
+
+                    🌷 Gratitud
+
+                </div>
+
+                <div class="opcion"
+                     data-pregunta="5"
+                     data-valor="admiracion">
+
+                    ✨ Admiración
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PREGUNTA 6 -->
+
+        <div class="pregunta">
+
+            <span class="numero">6</span>
+
+            <h2>
+                ¿Qué tan importante es esa persona para ti?
+            </h2>
+
+            <div class="opciones">
+
+                <div class="opcion"
+                     data-pregunta="6"
+                     data-valor="amor">
+
+                    ❤️ Es alguien muy importante
+
+                </div>
+
+                <div class="opcion"
+                     data-pregunta="6"
+                     data-valor="carino">
+
+                    🌸 Es alguien especial para mí
+
+                </div>
+
+                <div class="opcion"
+                     data-pregunta="6"
+                     data-valor="amistad">
+
+                    🤝 Es una amistad que valoro mucho
+
+                </div>
+
+                <div class="opcion"
+                     data-pregunta="6"
+                     data-valor="familia">
+
+                    🏡 Es parte importante de mi familia
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PREGUNTA 7 -->
+
+        <div class="pregunta">
+
+            <span class="numero">7</span>
+
+            <h2>
+                ¿Qué quieres que recuerde al recibir la flor?
+            </h2>
+
+            <div class="opciones">
+
+                <div class="opcion"
+                     data-pregunta="7"
+                     data-valor="amor">
+
+                    💗 Que la quiero mucho
+
+                </div>
+
+                <div class="opcion"
+                     data-pregunta="7"
+                     data-valor="amistad">
+
+                    💛 Que valoro nuestra amistad
+
+                </div>
+
+                <div class="opcion"
+                     data-pregunta="7"
+                     data-valor="gratitud">
+
+                    🌷 Que estoy agradecido/a
+
+                </div>
+
+                <div class="opcion"
+                     data-pregunta="7"
+                     data-valor="nostalgia">
+
+                    💜 Que recuerdo nuestros momentos
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PREGUNTA 8 -->
+
+        <div class="pregunta">
+
+            <span class="numero">8</span>
+
+            <h2>
+                ¿Qué estilo debería tener el mensaje?
+            </h2>
+
+            <div class="opciones">
+
+                <div class="opcion"
+                     data-pregunta="8"
+                     data-valor="amor">
+
+                    🌹 Romántico
+
+                </div>
+
+                <div class="opcion"
+                     data-pregunta="8"
+                     data-valor="alegria">
+
+                    🌻 Alegre y positivo
+
+                </div>
+
+                <div class="opcion"
+                     data-pregunta="8"
+                     data-valor="carino">
+
+                    🌷 Tierno y delicado
+
+                </div>
+
+                <div class="opcion"
+                     data-pregunta="8"
+                     data-valor="admiracion">
+
+                    🌺 Elegante y especial
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PREGUNTA 9 -->
+
+        <div class="pregunta">
+
+            <span class="numero">9</span>
+
+            <h2>
+                ¿Qué reacción te gustaría provocar?
+            </h2>
+
+            <div class="opciones">
+
+                <div class="opcion"
+                     data-pregunta="9"
+                     data-valor="carino">
+
+                    😁 Que se emocione
+
+                </div>
+
+                <div class="opcion"
+                     data-pregunta="9"
+                     data-valor="alegria">
+
+                    😊 Que sonría
+
+                </div>
+
+                <div class="opcion"
+                     data-pregunta="9"
+                     data-valor="sorpresa">
+
+                    😮 Que se sorprenda
+
+                </div>
+
+                <div class="opcion"
+                     data-pregunta="9"
+                     data-valor="amor">
+
+                    💗 Que sienta mi cariño
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PREGUNTA 10 -->
+
+        <div class="pregunta">
+
+            <span class="numero">10</span>
+
+            <h2>
+                Si tu sentimiento fuera una frase,
+                ¿cuál se acerca más?
+            </h2>
+
+            <div class="opciones">
+
+                <div class="opcion"
+                     data-pregunta="10"
+                     data-valor="amor">
+
+                    “Quiero demostrarte cuánto te quiero.”
+
+                </div>
+
+                <div class="opcion"
+                     data-pregunta="10"
+                     data-valor="amistad">
+
+                    “Gracias por estar siempre.”
+
+                </div>
+
+                <div class="opcion"
+                     data-pregunta="10"
+                     data-valor="gratitud">
+
+                    “Gracias por todo lo que has hecho por mí.”
+
+                </div>
+
+                <div class="opcion"
+                     data-pregunta="10"
+                     data-valor="admiracion">
+
+                    “Quiero que sepas cuánto te admiro.”
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- BOTÓN -->
+
+        <div class="boton-container">
+
+            <button
+                class="boton-principal"
+                type="button"
+                onclick="descubrirEmocion()">
+
+                🌸 Descubrir mi emoción
+
+            </button>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =========================
+         RESULTADO
+    ========================= -->
+
+    <div id="resultado">
+
+        <div
+            class="flor-resultado"
+            id="emojiResultado">
+
+            🌹
+
+        </div>
+
+        <h2 id="tituloResultado">
+            Tu emoción es...
+        </h2>
+
+        <p id="descripcionResultado"></p>
+
+
+        <div class="flores">
+
+            <h3>
+                🌷 Flores que podrían representar tu mensaje
+            </h3>
+
+            <div
+                class="lista-flores"
+                id="floresResultado">
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="boton-repetir"
+            onclick="reiniciarTest()">
+
+            ↻ Volver a realizar el test
+
+        </button>
+
+    </div>
+
+
+</div>
+
+
+<!-- =========================
+     MODAL
+========================= -->
+
+<div
+    class="modal-fondo"
+    id="modalAlerta">
+
+    <div class="modal">
+
+        <div class="modal-icono">
+            🌸
+        </div>
+
+        <h2>
+            Falta una respuesta
+        </h2>
+
+        <p id="mensajeAlerta">
+            Responde todas las preguntas antes de continuar.
+        </p>
+
+        <button
+            onclick="cerrarAlerta()">
+
+            Volver
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+
+/* ========================================
+   GUARDAR SELECCIONES
+======================================== */
+
+const respuestas = {};
+
+
+/* ========================================
+   HACER FUNCIONAR LAS OPCIONES
+======================================== */
+
+document
+    .querySelectorAll(".opcion")
+    .forEach(opcion => {
+
+
+        opcion.addEventListener("click", function() {
+
+
+            const pregunta =
+                this.dataset.pregunta;
+
+
+            const valor =
+                this.dataset.valor;
+
+
+            /*
+                Quitamos la selección
+                anterior de esa pregunta.
+            */
+
+            document
+                .querySelectorAll(
+                    `.opcion[data-pregunta="${pregunta}"]`
+                )
+                .forEach(op => {
+
+                    op.classList.remove(
+                        "seleccionada"
+                    );
+
+                });
+
+
+            /*
+                Marcamos esta opción.
+            */
+
+            this.classList.add(
+                "seleccionada"
+            );
+
+
+            /*
+                Guardamos la respuesta.
+            */
+
+            respuestas[pregunta] =
+                valor;
+
+
+        });
+
+    });
+
+
+/* ========================================
+   MOSTRAR MODAL
+======================================== */
+
+function mostrarAlerta(mensaje) {
+
+    document.getElementById(
+        "mensajeAlerta"
+    ).textContent = mensaje;
+
+
+    document.getElementById(
+        "modalAlerta"
+    ).classList.add("activo");
+
+}
+
+
+/* ========================================
+   CERRAR MODAL
+======================================== */
+
+function cerrarAlerta() {
+
+    document.getElementById(
+        "modalAlerta"
+    ).classList.remove("activo");
+
+}
+
+
+/* ========================================
+   DESCUBRIR EMOCIÓN
+======================================== */
+
+function descubrirEmocion() {
+
+
+    /*
+        Comprobar que las 10 preguntas
+        tengan respuesta.
+    */
+
+    for (
+        let i = 1;
+        i <= 10;
+        i++
+    ) {
+
+
+        if (!respuestas[i]) {
+
+            mostrarAlerta(
+                `Por favor responde la pregunta ${i} antes de continuar.`
+            );
+
+            return;
+
+        }
+
+    }
+
+
+    /* ====================================
+       PUNTUACIONES
+    ==================================== */
+
+    let emociones = {
+
+        amor: 0,
+
+        amistad: 0,
+
+        gratitud: 0,
+
+        admiracion: 0,
+
+        alegria: 0,
+
+        carino: 0,
+
+        nostalgia: 0,
+
+        esperanza: 0
+
+    };
+
+
+    /*
+        Cada respuesta aporta
+        puntos a diferentes emociones.
+    */
+
+    Object.values(respuestas)
+        .forEach(respuesta => {
+
+
+            switch(respuesta) {
+
+
+                case "amor":
+
+                    emociones.amor += 3;
+                    emociones.carino += 1;
+
+                    break;
+
+
+                case "amistad":
+
+                    emociones.amistad += 3;
+                    emociones.carino += 1;
+
+                    break;
+
+
+                case "gratitud":
+
+                    emociones.gratitud += 3;
+                    emociones.admiracion += 1;
+
+                    break;
+
+
+                case "admiracion":
+
+                    emociones.admiracion += 3;
+                    emociones.carino += 1;
+
+                    break;
+
+
+                case "alegria":
+
+                    emociones.alegria += 3;
+                    emociones.amistad += 1;
+
+                    break;
+
+
+                case "carino":
+
+                    emociones.carino += 3;
+                    emociones.amor += 1;
+
+                    break;
+
+
+                case "nostalgia":
+
+                    emociones.nostalgia += 3;
+                    emociones.amistad += 1;
+
+                    break;
+
+
+                case "pareja":
+
+                    emociones.amor += 3;
+
+                    break;
+
+
+                case "amigo":
+
+                    emociones.amistad += 3;
+
+                    break;
+
+
+                case "familia":
+
+                    emociones.carino += 2;
+                    emociones.gratitud += 1;
+
+                    break;
+
+
+                case "especial":
+
+                    emociones.amor += 2;
+                    emociones.admiracion += 1;
+
+                    break;
+
+
+                case "sorpresa":
+
+                    emociones.alegria += 2;
+
+                    break;
+
+            }
+
+        });
+
+
+    /* ====================================
+       BUSCAR MAYOR EMOCIÓN
+    ==================================== */
+
+    let emocionFinal =
+        "amor";
+
+    let mayor =
+        emociones.amor;
+
+
+    for (
+        let emocion in emociones
+    ) {
+
+
+        if (
+            emociones[emocion] > mayor
+        ) {
+
+            mayor =
+                emociones[emocion];
+
+            emocionFinal =
+                emocion;
+
+        }
+
+    }
+
+
+    /* ====================================
+       DATOS DE LAS EMOCIONES
+    ==================================== */
+
+    const datos = {
+
+
+        amor: {
+
+            emoji: "❤️",
+
+            titulo:
+                "Amor y cariño",
+
+            descripcion:
+                "Tus respuestas reflejan principalmente un deseo de expresar un cariño profundo y demostrarle a esa persona lo importante que es para ti.",
+
+            flores: [
+                "🌹 Rosa roja",
+                "🌷 Tulipán",
+                "🌸 Peonía"
+            ]
+
+        },
+
+
+        amistad: {
+
+            emoji: "💛",
+
+            titulo:
+                "Amistad y aprecio",
+
+            descripcion:
+                "Tus respuestas muestran que quieres transmitir cercanía, confianza y lo mucho que valoras el vínculo que tienes con esa persona.",
+
+            flores: [
+                "🌻 Girasol",
+                "🌼 Margarita",
+                "🌹 Rosa amarilla"
+            ]
+
+        },
+
+
+        gratitud: {
+
+            emoji: "🌷",
+
+            titulo:
+                "Gratitud",
+
+            descripcion:
+                "Tus respuestas indican que quieres reconocer y agradecer algo importante que esa persona ha hecho por ti.",
+
+            flores: [
+                "🌷 Tulipán",
+                "🌸 Gerbera",
+                "🌹 Rosa rosada"
+            ]
+
+        },
+
+
+        admiracion: {
+
+            emoji: "✨",
+
+            titulo:
+                "Admiración",
+
+            descripcion:
+                "Tus respuestas reflejan respeto, reconocimiento y el deseo de hacerle saber a esa persona cuánto la valoras.",
+
+            flores: [
+                "🌺 Orquídea",
+                "🌷 Lirio",
+                "🌹 Rosa"
+            ]
+
+        },
+
+
+        alegria: {
+
+            emoji: "🌻",
+
+            titulo:
+                "Alegría",
+
+            descripcion:
+                "Tus respuestas reflejan el deseo de transmitir felicidad, energía positiva y celebrar un momento especial.",
+
+            flores: [
+                "🌻 Girasol",
+                "🌼 Margarita",
+                "🌺 Gerbera"
+            ]
+
+        },
+
+
+        carino: {
+
+            emoji: "🤍",
+
+            titulo:
+                "Cariño y ternura",
+
+            descripcion:
+                "Tus respuestas muestran un sentimiento de afecto, ternura y cercanía hacia esa persona.",
+
+            flores: [
+                "🌸 Peonía",
+                "🌷 Tulipán rosado",
+                "🌼 Margarita"
+            ]
+
+        },
+
+
+        nostalgia: {
+
+            emoji: "💜",
+
+            titulo:
+                "Nostalgia",
+
+            descripcion:
+                "Tus respuestas reflejan el deseo de recordar momentos importantes y mantener presente un recuerdo especial.",
+
+            flores: [
+                "💜 Violeta",
+                "🌹 Rosa lavanda",
+                "🌸 Hortensia"
+            ]
+
+        },
+
+
+        esperanza: {
+
+            emoji: "🌱",
+
+            titulo:
+                "Esperanza",
+
+            descripcion:
+                "Tus respuestas reflejan buenos deseos y confianza en una nueva etapa.",
+
+            flores: [
+                "🌷 Tulipán",
+                "🌻 Girasol",
+                "🌱 Flor de loto"
+            ]
+
+        }
+
+    };
+
+
+    /* ====================================
+       MOSTRAR RESULTADO
+    ==================================== */
+
+    const resultado =
+        datos[emocionFinal];
+
+
+    document.getElementById(
+        "emojiResultado"
+    ).textContent =
+        resultado.emoji;
+
+
+    document.getElementById(
+        "tituloResultado"
+    ).textContent =
+        resultado.titulo;
+
+
+    document.getElementById(
+        "descripcionResultado"
+    ).textContent =
+        resultado.descripcion;
+
+
+    const lista =
+        document.getElementById(
+            "floresResultado"
+        );
+
+
+    lista.innerHTML = "";
+
+
+    resultado.flores.forEach(flor => {
+
+
+        const elemento =
+            document.createElement("div");
+
+
+        elemento.className =
+            "flor-tag";
+
+
+        elemento.textContent =
+            flor;
+
+
+        lista.appendChild(
+            elemento
+        );
+
+    });
+
+
+    /* ====================================
+       MOSTRAR
+    ==================================== */
+
+    document.getElementById(
+        "resultado"
+    ).style.display =
+        "block";
+
+
+    document.getElementById(
+        "resultado"
+    ).scrollIntoView({
+
+        behavior: "smooth"
+
+    });
+
+}
+
+
+/* ========================================
+   REINICIAR
+======================================== */
+
+function reiniciarTest() {
+
+
+    /*
+        Borrar respuestas.
+    */
+
+    for (
+        let pregunta in respuestas
+    ) {
+
+        delete respuestas[pregunta];
+
+    }
+
+
+    /*
+        Quitar selección visual.
+    */
+
+    document
+        .querySelectorAll(".opcion")
+        .forEach(opcion => {
+
+            opcion.classList.remove(
+                "seleccionada"
+            );
+
+        });
+
+
+    /*
+        Ocultar resultado.
+    */
+
+    document.getElementById(
+        "resultado"
+    ).style.display =
+        "none";
+
+
+    /*
+        Volver arriba.
+    */
+
+    window.scrollTo({
+
+        top: 0,
+
+        behavior: "smooth"
+
+    });
+
+}
+
+</script>
+
+
+</body>
+</html>
